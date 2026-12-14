@@ -27,7 +27,7 @@ Well locations are public records as filed by operators with each state's oil an
 
 ## App
 
-- [App Store listing](https://apps.apple.com/us/app/id6838147808): Oil Well Map: Leaseway, for iPhone, iOS 17 or later
+- [App Store listing](https://apps.apple.com/us/app/id6838147808): Oil Well Finder: Leaseway, for iPhone, iOS 17 or later
 - [Home page](https://coderalert0.github.io/leaseway-site/): What Leaseway does, the states and their data dates, free and Pro, questions
 - [Support](https://coderalert0.github.io/leaseway-site/support.html): Downloading states, finding a well, wrong or missing wells, no signal, the guide, routes, billing
 - [Privacy Policy](https://coderalert0.github.io/leaseway-site/privacy.html): No account, no analytics; location used on the device; notes, lists, pins and routes stay there

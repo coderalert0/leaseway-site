@@ -31,7 +31,7 @@ BASE = "https://coderalert0.github.io/leaseway-site/"
 APP_ID = "6838147808"   # the App Store Connect Apple ID (digits); empty = "Coming soon"
 APP = f"https://apps.apple.com/us/app/id{APP_ID}" if APP_ID else ""
 NAME = "Leaseway"
-APP_NAME = "Oil Well Map: Leaseway"
+APP_NAME = "Oil Well Finder: Leaseway"
 ACCENT = (11, 110, 134)   # #0B6E86, between the icon's navy and teal
 TERMS = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 UPDATED = "2026-11-22"
@@ -39,7 +39,7 @@ UPDATED_LONG = date.fromisoformat(UPDATED).strftime("%B %-d, %Y")
 DISCLAIMER = ("Well locations are public records as filed by operators with each state's oil and gas agency and can be wrong or "
               "out of date: follow lease signs, the operator's directions and site safety rules. Leaseway is not affiliated with "
               "any state agency, operator, Apple, Google, Waze, Wellsite Navigator, Petrix Maps or Petro Path.")
-HOME_TITLE = "Leaseway: Oil Well Map for iPhone and iPad, Works Offline"
+HOME_TITLE = "Leaseway: Oil Well Finder and Map for iPhone and iPad, Works Offline"
 HOME_DESCRIPTION = ("Find any oil or gas well by lease name, API number or operator, see every well on the pad, and get "
                     "there. 3.3 million wells in 10 states, offline. No account.")
 STATES = json.loads((ROOT / "src" / "states.json").read_text())
