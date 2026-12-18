@@ -15,6 +15,7 @@ Well locations are public records as filed by operators with each state's oil an
 - Free plan, forever: every well on the map, search, well details, pad lists, notes, one list of 15 places, 10 pins, opening routes and pins a crew mate sends, and 3 trips a week. A trip is directions, the guide, or copying or sharing a place's coordinates; a place already taken that week stays open.
 - Leaseway Pro: $9.99 a month or $79.99 a year in the US (new subscribers get a 1-week free trial on the yearly plan). Unlimited trips, recorded routes, unlimited lists and pins, sending lists and pins. Price promise: subscribers keep their price while they stay subscribed.
 - Privacy: no account, no analytics, no advertising and no third-party code. Location is used on the device only (the guide, distances, route recording). The app downloads state well files from Leaseway's server, which keeps no access logs. App Store privacy label: Data Not Collected.
+- Well pages on the web (https://wells.5-78-157-32.sslip.io/): every well with an API number has a page with its coordinates (NAD83), directions links, legal description and the other wells on its pad, plus pages for each state, county, operator and lease, built daily from the same data the app downloads.
 - Support: email, answered by a person. Settings › Email support fills in the app version and downloaded states.
 - Runs on iPhone and iPad with iOS 17 or later, in English. On the App Store: https://apps.apple.com/us/app/id6838147808
 
@@ -28,6 +29,7 @@ Well locations are public records as filed by operators with each state's oil an
 ## App
 
 - [App Store listing](https://apps.apple.com/us/app/id6838147808): Oil Well Finder: Leaseway, for iPhone, iOS 17 or later
+- [Well lookup](https://wells.5-78-157-32.sslip.io/): every well by API number, county, operator and lease, with coordinates and directions (https://wells.5-78-157-32.sslip.io/llms.txt)
 - [Home page](https://coderalert0.github.io/leaseway-site/): What Leaseway does, the states and their data dates, free and Pro, questions
 - [Support](https://coderalert0.github.io/leaseway-site/support.html): Downloading states, finding a well, wrong or missing wells, no signal, the guide, routes, billing
 - [Privacy Policy](https://coderalert0.github.io/leaseway-site/privacy.html): No account, no analytics; location used on the device; notes, lists, pins and routes stay there

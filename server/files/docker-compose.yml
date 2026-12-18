@@ -1,0 +1,37 @@
+# /opt/leaseway-pages/docker-compose.yml (server/deploy.sh puts it there). Serves the state, county, operator, lease and well pages
+# (server/serve.py, Python standard library only) from the daily data build. It joins the box's shared Docker network
+# (mapsheet_edge) with the alias "leaseway-pages"; the edge Caddy (/opt/edge, repo coderalert0/hetzner-edge) proxies
+# wells.5-78-157-32.sslip.io -> leaseway-pages:8080 with HTTPS and gzip. PAGES_UID/PAGES_GID come from .env (deploy.sh).
+services:
+  pages:
+    image: python:3.12-alpine
+    container_name: leaseway-pages
+    restart: unless-stopped
+    user: "${PAGES_UID}:${PAGES_GID}"
+    command: ["python", "-I", "/app/serve.py", "--data", "/data/current.sqlite", "--static", "/app/static",
+              "--guides", "/app/guides", "--port", "8080"]
+    read_only: true
+    volumes:
+      - /srv/leaseway-pages/app:/app:ro
+      - /srv/leaseway-pages/data:/data:ro
+    tmpfs:
+      - /tmp
+    expose:
+      - "8080"
+    networks:
+      mapsheet_edge:
+        aliases: [leaseway-pages]
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
+networks:
+  mapsheet_edge:
+    external: true

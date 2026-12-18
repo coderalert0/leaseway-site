@@ -30,6 +30,7 @@ ART = ROOT / "src" / "art"
 BASE = "https://coderalert0.github.io/leaseway-site/"
 APP_ID = "6838147808"   # the App Store Connect Apple ID (digits); empty = "Coming soon"
 APP = f"https://apps.apple.com/us/app/id{APP_ID}" if APP_ID else ""
+WELLS = "https://wells.5-78-157-32.sslip.io/"   # state, county, operator, lease and well pages, server-rendered (server/)
 NAME = "Leaseway"
 APP_NAME = "Oil Well Finder: Leaseway"
 ACCENT = (11, 110, 134)   # #0B6E86, between the icon's navy and teal
@@ -63,6 +64,7 @@ FACTS = [
     "Free plan, forever: every well on the map, search, well details, pad lists, notes, one list of 15 places, 10 pins, opening routes and pins a crew mate sends, and 3 trips a week. A trip is directions, the guide, or copying or sharing a place's coordinates; a place already taken that week stays open.",
     "Leaseway Pro: $9.99 a month or $79.99 a year in the US (new subscribers get a 1-week free trial on the yearly plan). Unlimited trips, recorded routes, unlimited lists and pins, sending lists and pins. Price promise: subscribers keep their price while they stay subscribed.",
     "Privacy: no account, no analytics, no advertising and no third-party code. Location is used on the device only (the guide, distances, route recording). The app downloads state well files from Leaseway's server, which keeps no access logs. App Store privacy label: Data Not Collected.",
+    f"Well pages on the web ({WELLS}): every well with an API number has a page with its coordinates (NAD83), directions links, legal description and the other wells on its pad, plus pages for each state, county, operator and lease, built daily from the same data the app downloads.",
     "Support: email, answered by a person. Settings › Email support fills in the app version and downloaded states.",
     "Runs on iPhone and iPad with iOS 17 or later, in English. " + STATUS,
 ]
@@ -232,6 +234,7 @@ def page(slug, title, description, body, *, schema=(), kind="article", current="
   <div class="topbar-in">
     <a class="brand" href="{home}">{brand_img(34)}<span>{NAME}</span></a>
     <nav class="nav" aria-label="Site">
+      <a class="hide-sm" href="{WELLS}">Well lookup</a>
       <a class="hide-sm" href="{home}#states">States</a>
       <a class="hide-sm" href="{home}#pricing">Pricing</a>
       <a class="hide-sm" href="{home}#guides"{here("guides")}>Guides</a>
@@ -251,7 +254,7 @@ def page(slug, title, description, body, *, schema=(), kind="article", current="
       <p>© 2026 {NAME}. {DISCLAIMER}</p>
     </div>
     <nav aria-label="Guides"><p class="foot-title">Guides</p>{FOOTER_GUIDES.replace('href="', f'href="{root}')}</nav>
-    <nav aria-label="App"><p class="foot-title">App</p>{store_link}<a href="{root}support.html">Support</a><a href="{root}privacy.html"{here("privacy")}>Privacy Policy</a><a href="{root}terms.html"{here("terms")}>Terms of Use</a><a href="{root}llms.txt">llms.txt</a></nav>
+    <nav aria-label="App"><p class="foot-title">App</p>{store_link}<a href="{WELLS}">Well lookup</a><a href="{root}support.html">Support</a><a href="{root}privacy.html"{here("privacy")}>Privacy Policy</a><a href="{root}terms.html"{here("terms")}>Terms of Use</a><a href="{root}llms.txt">llms.txt</a></nav>
   </div>
 </footer>
 <script src="{root}site.js"></script>
@@ -338,13 +341,13 @@ else:
     shots_html = ""   # screenshots: drop them in src/art/shots/ with shots.json (see README.md)
 hero_icon = '<img class="hero-icon" src="icon.png" alt="Leaseway app icon" width="88" height="88">' if HAS_ICON else ""
 state_rows = "".join(
-    f'<tr><td>{html.escape(st["name"])}</td><td class="num">{st["wells"]:,}</td><td class="num">{st["mb"]:g} MB</td>'
+    f'<tr><td><a href="{WELLS}{st["code"].lower()}/">{html.escape(st["name"])}</a></td><td class="num">{st["wells"]:,}</td><td class="num">{st["mb"]:g} MB</td>'
     f'<td>{" and ".join(html.escape(x["name"]) for x in st["sources"])}</td><td class="nowrap">{st["dataAsOf"]}</td></tr>' for st in STATES)
 states_table = (f'<div class="table-wrap"><table><thead><tr><th scope="col">State</th><th scope="col">Wells</th><th scope="col">Download</th>'
                 f'<th scope="col">Source</th><th scope="col">Data as of</th></tr></thead><tbody>{state_rows}</tbody></table></div>')
 home = ((PAGES / "home.html").read_text().replace("{GET}", get_button()).replace("{GUIDES}", f'<ul class="guides">{cards}</ul>')
         .replace("{STATES_TABLE}", states_table).replace("{TOTAL_WELLS}", f"{TOTAL_WELLS:,}").replace("{N_STATES}", str(len(STATES)))
-        .replace("{SHOTS}", shots_html).replace("{HERO_ICON}", hero_icon))
+        .replace("{SHOTS}", shots_html).replace("{HERO_ICON}", hero_icon).replace("{WELLS}", WELLS))
 faqs, home_faq = faq_schema(home)
 app_ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": APP_NAME, "alternateName": NAME, "url": BASE,
           "operatingSystem": "iOS 17.0 or later", "applicationCategory": "TravelApplication", "applicationSubCategory": "Navigation",
@@ -425,7 +428,8 @@ store_line = f"- [App Store listing]({APP}): {APP_NAME}, for iPhone, iOS 17 or l
 
 ## App
 
-{store_line}- [Home page]({BASE}): What Leaseway does, the states and their data dates, free and Pro, questions
+{store_line}- [Well lookup]({WELLS}): every well by API number, county, operator and lease, with coordinates and directions ({WELLS}llms.txt)
+- [Home page]({BASE}): What Leaseway does, the states and their data dates, free and Pro, questions
 - [Support]({BASE}support.html): Downloading states, finding a well, wrong or missing wells, no signal, the guide, routes, billing
 - [Privacy Policy]({BASE}privacy.html): No account, no analytics; location used on the device; notes, lists, pins and routes stay there
 - [Terms of Use]({BASE}terms.html): What's free, Pro subscriptions and the trial, the price promise, well data accuracy and safety; on top of Apple's standard license agreement ({TERMS})

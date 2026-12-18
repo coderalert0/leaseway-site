@@ -16,6 +16,8 @@ related: nad27-nad83-well-coordinates
 | Section, township, range | A square mile | Texas uses abstracts and surveys instead |
 | Coordinates | One spot | Datum (NAD27 or NAD83), and surface or bottom hole |
 
+Each well with an API number has a page in Leaseway's [well lookup](https://wells.5-78-157-32.sslip.io/) with its coordinates, directions links for Apple Maps and Google Maps, the legal description and the other wells on its pad, and each county and operator has a list of its wells.
+
 ## Before you leave signal
 
 1. **Check the county and operator** against the work order. A right name in the wrong county is the usual wrong turn.

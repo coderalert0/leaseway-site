@@ -22,3 +22,14 @@ Search and AI: JSON-LD (MobileApplication, FAQPage, Article, BreadcrumbList), si
 crawlers, llms.txt and llms-full.txt, Markdown twins of the guides. Verification files in the root: Google
 (`googlebcd67451a2e45ce3.html`, coderalert0's Search Console), Bing (`BingSiteAuth.xml`) and the IndexNow key
 (`46e5f2425cc92a9e37d221a6b26acfaa.txt`). Support email is written by `site.js` so it isn't in the page source.
+
+## Well pages (server/)
+
+Pages for every state, county, operator, operator-in-county, lease and well (by API number) are server-rendered at
+<https://wells.5-78-157-32.sslip.io/> on the shared Hetzner box, from the same packs the app downloads (too many for
+GitHub Pages: about 1.5 million indexable URLs). `server/build_data.py` turns the published packs into one SQLite file
+daily (06:30 Central, after the nightly pack run); `server/serve.py` renders the pages (Python standard library only);
+`server/deploy.sh` installs both (container `leaseway-pages`, timer `leaseway-pages-refresh`). The edge Caddy route
+lives in coderalert0/hetzner-edge. Thin pages are not indexed: operators and counties under 10 wells, operator-in-county
+under 10 wells (no page), one-well leases (no page), leases and wells with no active, permitted, drilling or shut-in
+well. Tests: `python3 -m unittest discover -s server/tests`. After a deploy: `python3 server/ping_indexnow.py`.

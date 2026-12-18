@@ -15,6 +15,7 @@ Well locations are public records as filed by operators with each state's oil an
 - Free plan, forever: every well on the map, search, well details, pad lists, notes, one list of 15 places, 10 pins, opening routes and pins a crew mate sends, and 3 trips a week. A trip is directions, the guide, or copying or sharing a place's coordinates; a place already taken that week stays open.
 - Leaseway Pro: $9.99 a month or $79.99 a year in the US (new subscribers get a 1-week free trial on the yearly plan). Unlimited trips, recorded routes, unlimited lists and pins, sending lists and pins. Price promise: subscribers keep their price while they stay subscribed.
 - Privacy: no account, no analytics, no advertising and no third-party code. Location is used on the device only (the guide, distances, route recording). The app downloads state well files from Leaseway's server, which keeps no access logs. App Store privacy label: Data Not Collected.
+- Well pages on the web (https://wells.5-78-157-32.sslip.io/): every well with an API number has a page with its coordinates (NAD83), directions links, legal description and the other wells on its pad, plus pages for each state, county, operator and lease, built daily from the same data the app downloads.
 - Support: email, answered by a person. Settings › Email support fills in the app version and downloaded states.
 - Runs on iPhone and iPad with iOS 17 or later, in English. On the App Store: https://apps.apple.com/us/app/id6838147808
 
@@ -82,6 +83,8 @@ Checked against its sources on November 22, 2026. Published by Leaseway, an oil 
 | Operator and well name | Often several wells | Operators change; the state's record may be a step behind |
 | Section, township, range | A square mile | Texas uses abstracts and surveys instead |
 | Coordinates | One spot | Datum (NAD27 or NAD83), and surface or bottom hole |
+
+Each well with an API number has a page in Leaseway's [well lookup](https://wells.5-78-157-32.sslip.io/) with its coordinates, directions links for Apple Maps and Google Maps, the legal description and the other wells on its pad, and each county and operator has a list of its wells.
 
 ## Before you leave signal
 
@@ -255,6 +258,8 @@ County codes are usually odd numbers in alphabetical order within a state: West 
 The Railroad Commission of Texas generally leaves off the state code 42 and shows the 3-digit county code and the 5-digit well code, like `357-80808`. Its Well Records Online search says not to use the 42 at all. So when someone gives you an 8-digit Texas number, it's the same well as the 10-digit number with 42 in front.
 
 Leaseway accepts all of these: 10, 12 or 14 digits, with or without dashes, the 8-digit Texas form, or just the last five digits, the well code, with results nearest you first.
+
+To look one up on the web, the [well lookup](https://wells.5-78-157-32.sslip.io/) takes 8 or more digits, with or without the state code and dashes, and opens the well's page: its coordinates, operator, status, legal description and the other wells on its pad.
 
 ## One well, several numbers
 

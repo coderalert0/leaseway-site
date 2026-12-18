@@ -1,0 +1,24 @@
+# /etc/systemd/system/leaseway-pages-refresh.service — rebuild the well pages' data from the published well packs
+# (server/build_data.py reads /srv/leaseway/publish/v1, the files the app downloads). Runs as the unprivileged user
+# "leasewaypages" at low CPU/IO priority with a memory ceiling. The web container picks up the new file by itself.
+[Unit]
+Description=Leaseway well pages: daily data from the published well packs
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=leasewaypages
+Group=leasewaypages
+ExecStart=/bin/sh -c 'find /srv/leaseway-pages/logs -name "refresh-*.log" -mtime +60 -delete; exec /usr/bin/python3 -I /srv/leaseway-pages/app/build_data.py --packs /srv/leaseway/publish/v1 --data /srv/leaseway-pages/data >> /srv/leaseway-pages/logs/refresh-$(date -u +%%Y%%m%%d).log 2>&1'
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=100%
+MemoryHigh=500M
+MemoryMax=900M
+TimeoutStartSec=2h
+ProtectSystem=strict
+ReadOnlyPaths=/srv/leaseway/publish
+ReadWritePaths=/srv/leaseway-pages/data /srv/leaseway-pages/logs
+PrivateTmp=true
+NoNewPrivileges=true

@@ -1,0 +1,11 @@
+# /etc/systemd/system/leaseway-pages-refresh.timer — 06:30 US Central, after the 04:00 nightly pack run (about 45 min).
+[Unit]
+Description=Leaseway well pages data at 06:30 America/Chicago
+
+[Timer]
+OnCalendar=*-*-* 06:30:00 America/Chicago
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

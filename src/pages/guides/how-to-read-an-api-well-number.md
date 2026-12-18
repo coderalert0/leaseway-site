@@ -51,6 +51,8 @@ The Railroad Commission of Texas generally leaves off the state code 42 and show
 
 Leaseway accepts all of these: 10, 12 or 14 digits, with or without dashes, the 8-digit Texas form, or just the last five digits, the well code, with results nearest you first.
 
+To look one up on the web, the [well lookup](https://wells.5-78-157-32.sslip.io/) takes 8 or more digits, with or without the state code and dashes, and opens the well's page: its coordinates, operator, status, legal description and the other wells on its pad.
+
 ## One well, several numbers
 
 Every wellbore drilled from the same surface location keeps the same first 10 digits. A sidetrack, bypass, pilot hole or (where the regulator says so) a deepening gets a new wellbore code in digits 11–12, and a new wellbore drilled when an abandoned well is re-entered keeps the original first 10 digits. If a rig is skidded to a new spot after a junked hole, the new hole gets a new well code, so its first 10 digits change. Once assigned, a number is never reused for a different well.

@@ -1,0 +1,30 @@
+/* Well pages (server/serve.py), on top of the site's style.css. */
+.guide.data-page { max-width: 980px; }
+.guide.data-page h1 { font-size: 38px; line-height: 1.12; }
+.lead-sm { color: var(--body); font-size: 19px; }
+.updated { color: var(--muted); font-size: 14.5px; margin: 10px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 18px 0 8px; }
+.stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+.stats dt { color: var(--muted); font-size: 13.5px; }
+.stats dd { margin: 2px 0 0; color: var(--text); font-size: 23px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.facts-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 28px; margin: 0 0 12px; }
+.facts-list div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.facts-list dt { color: var(--muted); }
+.facts-list dd { margin: 0; color: var(--text); font-weight: 600; text-align: right; }
+.table-wrap { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+table.num-cols td:not(:first-child), table.num-cols th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+td { font-size: 14.5px; }
+.link-list { padding: 0; list-style: none; }
+.link-list li { margin: 0; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.link-list small { color: var(--muted); }
+.lookup { margin: 22px 0 10px; }
+.lookup label { display: block; margin-bottom: 6px; color: var(--text); font-size: 15px; font-weight: 700; }
+.lookup div { display: flex; gap: 8px; max-width: 620px; }
+.lookup input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; }
+.lookup button { padding: 12px 20px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; cursor: pointer; }
+.pager { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 20px; font-size: 15px; }
+.pager a, .pager span, .pager em { min-width: 34px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 10px; text-align: center; font-style: normal; }
+.pager span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pager em { border-color: transparent; }
+.note { color: var(--muted); font-size: 15px; }
+@media (max-width: 640px) { .guide.data-page h1 { font-size: 29px; } .stats dd { font-size: 20px; } }
